@@ -24,7 +24,7 @@ if (!dir || !existsSync(join(dir, "runs.json"))) {
 	process.exit(1);
 }
 const flags = Object.fromEntries(process.argv.slice(3).reduce((a, x, i, all) => (x.startsWith("--") ? [...a, [x.slice(2), all[i + 1]]] : a), []));
-const gradeModel = flags["grade-model"] ?? "claude-code/claude-haiku-5-5";
+const gradeModel = flags["grade-model"] ?? "claude-code/claude-opus-5-5";
 const providerExt = flags["provider-ext"];
 const PRICE = { input: 5, output: 25, cacheRead: 0.5, cacheWrite: 6.25 };
 
@@ -72,9 +72,13 @@ function sessionStats(tag) {
 
 function ghStats(tag) {
 	const f = join(dir, "gh", `${tag}.jsonl`);
-	if (!existsSync(f)) return { ghCalls: 0, ghUnhandled: [] };
+	if (!existsSync(f)) return { ghCalls: 0, ghUnhandled: [], ghErrors: [] };
 	const lines = readFileSync(f, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
-	return { ghCalls: lines.length, ghUnhandled: lines.filter((l) => l.unhandled).map((l) => l.argv.join(" ")) };
+	return {
+		ghCalls: lines.length,
+		ghUnhandled: lines.filter((l) => l.unhandled).map((l) => l.argv.join(" ")),
+		ghErrors: lines.filter((l) => !l.ok && !l.unhandled).map((l) => l.message),
+	};
 }
 
 function grade(pr, answer) {
@@ -176,6 +180,8 @@ for (const p of scenarios.prs) {
 }
 const unhandled = [...new Set(rows.flatMap((r) => r.ghUnhandled ?? []))];
 lines.push(``, `gh calls the fake couldn't answer: ${unhandled.length ? `\n${unhandled.map((u) => `- \`gh ${u}\``).join("\n")}` : "none"}`);
+const ghErrors = rows.flatMap((r) => (r.ghErrors ?? []).map((e) => `${r.tag}: ${e}`));
+lines.push(``, `gh calls that returned an error: ${ghErrors.length ? `\n${ghErrors.map((e) => `- ${e}`).join("\n")}` : "none"}`);
 const failed = rows.filter((r) => r.code !== 0 || r.gradeError);
 if (failed.length) lines.push(``, `runs with errors: ${failed.map((r) => `${r.tag}${r.gradeError ? " (grade)" : ""}`).join(", ")}`);
 const md = lines.join("\n");

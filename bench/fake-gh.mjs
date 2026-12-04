@@ -289,9 +289,15 @@ if (cmd === "api") {
 
 	if (endpoint === "graphql") {
 		const q = String(fields.query ?? "");
-		const owner = fields.owner ?? q.match(/owner:\s*"([^"]+)"/)?.[1];
-		const name = fields.repo ?? fields.name ?? q.match(/name:\s*"([^"]+)"/)?.[1];
-		const number = Number(fields.number ?? fields.pr ?? q.match(/pullRequest\(number:\s*(\d+)/)?.[1]);
+		// Read each argument where the query uses it: a literal, or a $variable passed with -f/-F under any name.
+		const arg = (re) => {
+			const m = q.match(re);
+			if (!m) return undefined;
+			return m[1].startsWith("$") ? fields[m[1].slice(1)] : m[1].replace(/^"|"$/g, "");
+		};
+		const owner = arg(/repository\([^)]*owner:\s*("[^"]+"|\$\w+)/);
+		const name = arg(/repository\([^)]*name:\s*("[^"]+"|\$\w+)/);
+		const number = Number(arg(/pullRequest\(\s*number:\s*(\d+|\$\w+)/));
 		if (`${owner}/${name}` !== data.repo) fail(`GraphQL: Could not resolve to a Repository with the name '${owner}/${name}'.`);
 		const pr = data.prs.find((p) => p.number === number);
 		if (!pr) fail(`GraphQL: Could not resolve to a PullRequest with the number of ${number}.`);
