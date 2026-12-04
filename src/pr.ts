@@ -112,7 +112,7 @@ function codexState(comments: any[], head: string) {
 		if (!m) continue;
 		try {
 			const r = JSON.parse(m[1]).code_review ?? {};
-			const stale = r.commit_sha && r.commit_sha !== head ? `, reviewed ${String(r.commit_sha).slice(0, 7)} not head` : "";
+			const stale = !r.commit_sha ? "" : r.commit_sha === head ? ", on head" : `, reviewed ${String(r.commit_sha).slice(0, 7)} not head`;
 			const findings = r.has_unresolved_findings ? "unresolved findings" : r.has_any_findings ? "findings, all resolved" : "no findings";
 			return `${r.status ?? "unknown"}, ${findings}${stale}`;
 		} catch {
