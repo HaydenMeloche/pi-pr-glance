@@ -1,0 +1,16 @@
+{
+  "name": "pi-pr-glance",
+  "version": "0.1.0",
+  "description": "One-call GitHub PR summary for Pi: failing checks with log tails, unresolved review threads, reviews, and Codex/Bugbot status.",
+  "type": "module",
+  "keywords": ["pi-package", "pi", "pi-coding-agent", "extension", "github", "pull-request", "ci"],
+  "license": "MIT",
+  "author": "Hayden Meloche",
+  "repository": { "type": "git", "url": "git+https://github.com/HaydenMeloche/pi-pr-glance.git" },
+  "files": ["src/*.ts", "!src/*.test.ts", "README.md", "LICENSE"],
+  "pi": { "extensions": ["./src/index.ts"] },
+  "scripts": { "test": "node --experimental-strip-types --test src/*.test.ts", "typecheck": "tsc --noEmit" },
+  "peerDependencies": { "@earendil-works/pi-coding-agent": "*", "typebox": "*" },
+  "devDependencies": { "@earendil-works/pi-coding-agent": "*", "typebox": "*", "@types/node": "^22", "typescript": "^5" },
+  "engines": { "node": ">=22.6" }
+}

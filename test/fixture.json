@@ -1,0 +1,230 @@
+{
+ "graphql": {
+  "data": {
+   "repository": {
+    "pullRequest": {
+     "title": "Add a retry to the sync job",
+     "url": "https://github.com/acme/app/pull/42",
+     "state": "OPEN",
+     "isDraft": false,
+     "mergeable": "MERGEABLE",
+     "mergeStateStatus": "BEHIND",
+     "reviewDecision": "CHANGES_REQUESTED",
+     "headRefName": "retry-sync",
+     "baseRefName": "main",
+     "headRefOid": "abcdef1234567890",
+     "additions": 40,
+     "deletions": 3,
+     "changedFiles": 2,
+     "author": {
+      "login": "alice"
+     },
+     "labels": {
+      "nodes": [
+       {
+        "name": "backend"
+       }
+      ]
+     },
+     "reviewThreads": {
+      "nodes": [
+       {
+        "isResolved": false,
+        "isOutdated": false,
+        "path": "src/sync.ts",
+        "line": 12,
+        "originalLine": 12,
+        "comments": {
+         "totalCount": 2,
+         "nodes": [
+          {
+           "author": {
+            "login": "chatgpt-codex-connector"
+           },
+           "body": "**<sub><sub>![P1 Badge](https://img.shields.io/badge/P1-orange)</sub></sub>  Retry loop never stops**\n\nThe loop has no max attempts.",
+           "url": "https://github.com/acme/app/pull/42#discussion_r1",
+           "databaseId": 5000
+          }
+         ]
+        },
+        "id": "PRRT_t0"
+       },
+       {
+        "isResolved": true,
+        "isOutdated": false,
+        "path": "src/sync.ts",
+        "line": 30,
+        "originalLine": 30,
+        "comments": {
+         "totalCount": 1,
+         "nodes": [
+          {
+           "author": {
+            "login": "bob"
+           },
+           "body": "fixed already",
+           "url": "https://github.com/acme/app/pull/42#discussion_r2",
+           "databaseId": 5010
+          }
+         ]
+        },
+        "id": "PRRT_t1"
+       },
+       {
+        "isResolved": false,
+        "isOutdated": true,
+        "path": "src/old.ts",
+        "line": null,
+        "originalLine": 7,
+        "comments": {
+         "totalCount": 1,
+         "nodes": [
+          {
+           "author": {
+            "login": "bob"
+           },
+           "body": "rename this",
+           "url": "https://github.com/acme/app/pull/42#discussion_r3",
+           "databaseId": 5020
+          }
+         ]
+        },
+        "id": "PRRT_t2"
+       }
+      ]
+     },
+     "reviews": {
+      "nodes": [
+       {
+        "author": {
+         "login": "bob"
+        },
+        "state": "CHANGES_REQUESTED",
+        "body": "needs a cap on retries",
+        "commit": {
+         "oid": "1111111aaaa"
+        }
+       },
+       {
+        "author": {
+         "login": "carol"
+        },
+        "state": "COMMENTED",
+        "body": "",
+        "commit": {
+         "oid": "abcdef1234567890"
+        }
+       },
+       {
+        "author": {
+         "login": "cursor"
+        },
+        "state": "COMMENTED",
+        "body": "<!-- BUGBOT_REVIEW --> Cursor Bugbot has reviewed your changes and found 1 potential issue.",
+        "commit": {
+         "oid": "abcdef1234567890"
+        }
+       }
+      ]
+     },
+     "comments": {
+      "nodes": [
+       {
+        "author": {
+         "login": "chatgpt-codex-connector"
+        },
+        "body": "<!-- codex-review-state:v1 {\"code_review\":{\"commit_sha\":\"1111111aaaa\",\"has_any_findings\":true,\"has_unresolved_findings\":true,\"status\":\"completed\"}} -->\nsummary"
+       },
+       {
+        "author": {
+         "login": "dave"
+        },
+        "body": "Can we ship this today?"
+       }
+      ]
+     },
+     "commits": {
+      "nodes": [
+       {
+        "commit": {
+         "statusCheckRollup": {
+          "state": "FAILURE",
+          "contexts": {
+           "nodes": [
+            {
+             "__typename": "CheckRun",
+             "name": "test",
+             "status": "COMPLETED",
+             "conclusion": "FAILURE",
+             "detailsUrl": "https://github.com/acme/app/actions/runs/9/job/77",
+             "databaseId": 77
+            },
+            {
+             "__typename": "CheckRun",
+             "name": "lint",
+             "status": "COMPLETED",
+             "conclusion": "SUCCESS",
+             "detailsUrl": "https://github.com/acme/app/actions/runs/9/job/78",
+             "databaseId": 78
+            },
+            {
+             "__typename": "CheckRun",
+             "name": "deploy-preview",
+             "status": "IN_PROGRESS",
+             "conclusion": null,
+             "detailsUrl": "https://github.com/acme/app/actions/runs/9/job/79",
+             "databaseId": 79
+            },
+            {
+             "__typename": "CheckRun",
+             "name": "Cursor Bugbot",
+             "status": "COMPLETED",
+             "conclusion": "NEUTRAL",
+             "detailsUrl": "https://cursor.com/docs/bugbot",
+             "databaseId": 80
+            },
+            {
+             "__typename": "StatusContext",
+             "context": "ci/legacy",
+             "state": "ERROR",
+             "targetUrl": "https://ci.example.com/1"
+            }
+           ]
+          }
+         }
+        }
+       }
+      ]
+     },
+     "isInMergeQueue": false,
+     "autoMergeRequest": {
+      "mergeMethod": "SQUASH",
+      "enabledBy": {
+       "login": "alice"
+      }
+     },
+     "reviewRequests": {
+      "nodes": [
+       {
+        "requestedReviewer": {
+         "__typename": "Team",
+         "slug": "backend",
+         "organization": {
+          "login": "acme"
+         }
+        }
+       },
+       {
+        "requestedReviewer": {
+         "__typename": "User",
+         "login": "erin"
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "log": "2026-01-01T00:00:00.0000000Z ##[group]Run npm test\n2026-01-01T00:00:01.0000000Z \u001b[32mok 0\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 1\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 2\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 3\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 4\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 5\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 6\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 7\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 8\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 9\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 10\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 11\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 12\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 13\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 14\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 15\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 16\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 17\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 18\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 19\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 20\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 21\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 22\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 23\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 24\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 25\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 26\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 27\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 28\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 29\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 30\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 31\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 32\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 33\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 34\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 35\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 36\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 37\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 38\u001b[0m\n2026-01-01T00:00:01.0000000Z \u001b[32mok 39\u001b[0m\n2026-01-01T00:00:02.0000000Z FAILED src/sync.test.ts > retries\n2026-01-01T00:00:02.0000000Z ##[error]Process completed with exit code 1.\n2026-01-01T00:00:03.0000000Z Post job cleanup.\n2026-01-01T00:00:03.0000000Z cleanup noise"
+}

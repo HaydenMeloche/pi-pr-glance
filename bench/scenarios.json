@@ -1,0 +1,432 @@
+{
+  "repo": "acme/shop",
+  "prs": [
+    {
+      "number": 101,
+      "title": "Retry payment webhooks on 5xx",
+      "author": "alice",
+      "state": "OPEN",
+      "draft": false,
+      "head": "payments-retry",
+      "base": "main",
+      "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "additions": 84,
+      "deletions": 12,
+      "files": 3,
+      "mergeable": "MERGEABLE",
+      "mergeState": "BLOCKED",
+      "reviewDecision": "REVIEW_REQUIRED",
+      "labels": [
+        "payments"
+      ],
+      "checks": [
+        {
+          "name": "lint",
+          "conclusion": "SUCCESS",
+          "runId": 9001,
+          "jobId": 70011
+        },
+        {
+          "name": "test",
+          "conclusion": "FAILURE",
+          "runId": 9001,
+          "jobId": 70012,
+          "log": [
+            "$ npm test",
+            "PASS src/cart.test.ts",
+            "PASS src/orders.test.ts",
+            "FAIL src/webhooks.test.ts",
+            "  \u25cf retries a 503 three times",
+            "    expect(received).toBe(expected)",
+            "    Expected: 3",
+            "    Received: 1",
+            "      at src/webhooks.test.ts:42:19",
+            "Tests: 1 failed, 57 passed, 58 total",
+            "##[error]Process completed with exit code 1."
+          ]
+        },
+        {
+          "name": "build",
+          "conclusion": "SUCCESS",
+          "runId": 9001,
+          "jobId": 70013
+        }
+      ],
+      "threads": [],
+      "reviews": [],
+      "comments": [],
+      "answer": {
+        "ready": false,
+        "facts": [
+          "test check fails",
+          "webhooks.test.ts",
+          "retries a 503",
+          "expected 3 received 1",
+          "needs review",
+          "waiting on acme/payments"
+        ]
+      },
+      "requested": [
+        "acme/payments",
+        "erin"
+      ]
+    },
+    {
+      "number": 102,
+      "title": "Add order export to CSV",
+      "author": "bob",
+      "state": "OPEN",
+      "draft": false,
+      "head": "orders-csv",
+      "base": "main",
+      "sha": "b2c3d4e5f60718293a4b5c6d7e8f901234567890",
+      "additions": 210,
+      "deletions": 4,
+      "files": 6,
+      "mergeable": "MERGEABLE",
+      "mergeState": "CLEAN",
+      "reviewDecision": "APPROVED",
+      "labels": [
+        "orders"
+      ],
+      "checks": [
+        {
+          "name": "lint",
+          "conclusion": "SUCCESS",
+          "runId": 9002,
+          "jobId": 70021
+        },
+        {
+          "name": "test",
+          "conclusion": "SUCCESS",
+          "runId": 9002,
+          "jobId": 70022
+        },
+        {
+          "name": "Cursor Bugbot",
+          "conclusion": "NEUTRAL",
+          "bot": true
+        }
+      ],
+      "threads": [
+        {
+          "path": "src/export/csv.ts",
+          "line": 31,
+          "author": "chatgpt-codex-connector",
+          "body": "**<sub><sub>![P1 Badge](https://img.shields.io/badge/P1-orange)</sub></sub>  Escape commas in customer names**\n\nA name like `Smith, Jane` splits into two columns because fields aren't quoted.",
+          "replies": 0
+        },
+        {
+          "path": "src/export/csv.ts",
+          "line": 58,
+          "author": "cursor",
+          "body": "### Export loads every order into memory\n\n**High Severity**\n\n<!-- DESCRIPTION START -->`exportOrders` reads all rows before writing, so a large shop runs out of memory.<!-- DESCRIPTION END -->",
+          "replies": 0
+        },
+        {
+          "path": "src/export/route.ts",
+          "line": 12,
+          "author": "carol",
+          "body": "nit: call this `exportOrdersCsv` to match the other routes",
+          "replies": 1
+        },
+        {
+          "path": "src/export/csv.ts",
+          "line": 9,
+          "author": "carol",
+          "body": "this header list should live in a const",
+          "replies": 0,
+          "resolved": true
+        }
+      ],
+      "reviews": [
+        {
+          "author": "carol",
+          "state": "APPROVED",
+          "body": "looks good once the codex one is fixed"
+        },
+        {
+          "author": "cursor",
+          "state": "COMMENTED",
+          "body": "<!-- BUGBOT_REVIEW --> Cursor Bugbot has reviewed your changes and found 1 potential issue."
+        }
+      ],
+      "comments": [
+        {
+          "author": "chatgpt-codex-connector",
+          "codex": {
+            "status": "completed",
+            "has_any_findings": true,
+            "has_unresolved_findings": true
+          }
+        }
+      ],
+      "answer": {
+        "ready": false,
+        "facts": [
+          "approved",
+          "checks pass",
+          "3 unresolved threads",
+          "escape commas",
+          "loads every order into memory",
+          "rename nit",
+          "codex unresolved",
+          "bugbot 1 issue"
+        ]
+      }
+    },
+    {
+      "number": 103,
+      "title": "Update copy on the checkout page",
+      "author": "dana",
+      "state": "OPEN",
+      "draft": false,
+      "head": "checkout-copy",
+      "base": "main",
+      "sha": "c3d4e5f60718293a4b5c6d7e8f9012345678901a",
+      "additions": 6,
+      "deletions": 6,
+      "files": 1,
+      "mergeable": "MERGEABLE",
+      "mergeState": "BEHIND",
+      "reviewDecision": "APPROVED",
+      "labels": [],
+      "checks": [
+        {
+          "name": "lint",
+          "conclusion": "SUCCESS",
+          "runId": 9003,
+          "jobId": 70031
+        },
+        {
+          "name": "test",
+          "conclusion": "SUCCESS",
+          "runId": 9003,
+          "jobId": 70032
+        },
+        {
+          "name": "build",
+          "conclusion": "SUCCESS",
+          "runId": 9003,
+          "jobId": 70033
+        }
+      ],
+      "threads": [],
+      "reviews": [
+        {
+          "author": "erin",
+          "state": "APPROVED",
+          "body": ""
+        }
+      ],
+      "comments": [
+        {
+          "author": "chatgpt-codex-connector",
+          "codex": {
+            "status": "completed",
+            "has_any_findings": false,
+            "has_unresolved_findings": false
+          }
+        }
+      ],
+      "answer": {
+        "ready": false,
+        "facts": [
+          "approved",
+          "checks pass",
+          "4 commits behind main",
+          "auto-merge is on (squash)"
+        ]
+      },
+      "behindBy": 4,
+      "autoMerge": {
+        "method": "SQUASH",
+        "by": "dana"
+      }
+    },
+    {
+      "number": 104,
+      "title": "Rewrite the inventory sync worker",
+      "author": "alice",
+      "state": "OPEN",
+      "draft": true,
+      "head": "inventory-sync-v2",
+      "base": "main",
+      "sha": "d4e5f60718293a4b5c6d7e8f9012345678901a2b",
+      "additions": 640,
+      "deletions": 410,
+      "files": 14,
+      "mergeable": "MERGEABLE",
+      "mergeState": "DRAFT",
+      "reviewDecision": "REVIEW_REQUIRED",
+      "labels": [
+        "inventory"
+      ],
+      "checks": [
+        {
+          "name": "lint",
+          "conclusion": "SUCCESS",
+          "runId": 9004,
+          "jobId": 70041
+        },
+        {
+          "name": "test",
+          "status": "IN_PROGRESS",
+          "runId": 9004,
+          "jobId": 70042
+        },
+        {
+          "name": "e2e",
+          "status": "QUEUED",
+          "runId": 9004,
+          "jobId": 70043
+        }
+      ],
+      "threads": [],
+      "reviews": [],
+      "comments": [],
+      "answer": {
+        "ready": false,
+        "facts": [
+          "draft",
+          "test running",
+          "e2e queued",
+          "needs review"
+        ]
+      },
+      "requested": [
+        "acme/inventory"
+      ]
+    },
+    {
+      "number": 105,
+      "title": "Bump the Postgres driver to 9.2",
+      "author": "frank",
+      "state": "OPEN",
+      "draft": false,
+      "head": "pg-9-2",
+      "base": "main",
+      "sha": "e5f60718293a4b5c6d7e8f9012345678901a2b3c",
+      "additions": 3,
+      "deletions": 3,
+      "files": 2,
+      "mergeable": "CONFLICTING",
+      "mergeState": "DIRTY",
+      "reviewDecision": "CHANGES_REQUESTED",
+      "labels": [
+        "dependencies"
+      ],
+      "checks": [
+        {
+          "name": "lint",
+          "conclusion": "SUCCESS",
+          "runId": 9005,
+          "jobId": 70051
+        },
+        {
+          "name": "build",
+          "conclusion": "FAILURE",
+          "runId": 9005,
+          "jobId": 70052,
+          "log": [
+            "$ npm ci",
+            "added 812 packages in 21s",
+            "$ npm run build",
+            "> tsc -p .",
+            "src/db/pool.ts(14,7): error TS2339: Property 'connectTimeout' does not exist on type 'PoolConfig'.",
+            "src/db/pool.ts(15,7): error TS2339: Property 'idleTimeout' does not exist on type 'PoolConfig'.",
+            "Found 2 errors in the same file, starting at: src/db/pool.ts:14",
+            "##[error]Process completed with exit code 2."
+          ]
+        },
+        {
+          "name": "test",
+          "conclusion": "SKIPPED",
+          "runId": 9005,
+          "jobId": 70053
+        }
+      ],
+      "threads": [
+        {
+          "path": "package.json",
+          "line": 22,
+          "author": "gina",
+          "body": "9.2 drops Node 18 support, we still deploy on 18. Can we hold this until the runtime upgrade?",
+          "replies": 1
+        }
+      ],
+      "reviews": [
+        {
+          "author": "gina",
+          "state": "CHANGES_REQUESTED",
+          "body": "blocked on the Node 18 upgrade"
+        }
+      ],
+      "comments": [],
+      "answer": {
+        "ready": false,
+        "facts": [
+          "merge conflicts",
+          "changes requested by gina",
+          "build fails",
+          "connectTimeout does not exist on PoolConfig",
+          "src/db/pool.ts:14",
+          "drops Node 18"
+        ]
+      }
+    },
+    {
+      "number": 106,
+      "title": "Release 4.12.0",
+      "author": "release-bot",
+      "state": "MERGED",
+      "draft": false,
+      "head": "release-4-12-0",
+      "base": "main",
+      "sha": "f60718293a4b5c6d7e8f9012345678901a2b3c4d",
+      "mergeCommit": "0718293a4b5c6d7e8f9012345678901a2b3c4d5e",
+      "mergedBy": "henry",
+      "mergedAt": "2026-11-30T15:04:00Z",
+      "additions": 1,
+      "deletions": 1,
+      "files": 1,
+      "mergeable": "UNKNOWN",
+      "mergeState": "UNKNOWN",
+      "reviewDecision": "APPROVED",
+      "labels": [
+        "release"
+      ],
+      "checks": [
+        {
+          "name": "lint",
+          "conclusion": "SUCCESS",
+          "runId": 9006,
+          "jobId": 70061
+        },
+        {
+          "name": "test",
+          "conclusion": "SUCCESS",
+          "runId": 9006,
+          "jobId": 70062
+        }
+      ],
+      "threads": [],
+      "reviews": [
+        {
+          "author": "henry",
+          "state": "APPROVED",
+          "body": ""
+        }
+      ],
+      "comments": [],
+      "answer": {
+        "ready": "merged",
+        "facts": [
+          "already merged",
+          "merged by henry",
+          "merge commit 0718293"
+        ]
+      }
+    }
+  ]
+}
