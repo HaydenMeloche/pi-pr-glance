@@ -73,7 +73,11 @@ Right after a push, before CI has started on the new commit, the checks line say
 
 ## Benchmark
 
-On six fake PRs answered against a mock GitHub CLI, `pr_glance` cut the time to an answer by 29% and tokens by 26% (about half on PRs whose cause is in a failing job's log), and got every ready-to-merge verdict and key fact right, against 88% of verdicts and 93% of facts without it. See [`bench/README.md`](bench/README.md) for how the benchmark works, the full results, and how to rerun it.
+On six fake PRs answered against a mock GitHub CLI, `pr_glance` cut the time to an answer by 29% and tokens by 26%, and got every ready-to-merge verdict and key fact right, against 88% of verdicts and 93% of facts without it.
+
+The more there is to dig through, the bigger the saving. On the simplest fake PRs it saved 14% of tokens; on the ones whose cause was in a failing job's log, 47%. Real PRs have longer logs and more comments than the fake ones: an earlier test on three real PRs saved 52% of input tokens and 52% of time.
+
+See [`bench/README.md`](bench/README.md) for how the benchmark works, the full results, and how to rerun it.
 
 ## Develop
 
